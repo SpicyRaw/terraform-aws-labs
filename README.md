@@ -4,11 +4,12 @@ Laboratori pratici di IaC con Terraform su AWS,realizzati durante la preparazion
 
 ## Laboratori
 
-Cartella 01-ec2-base
-Cartella 02-securitygroup-base
-Cartella 03-s3-ec2-iamrole   
-Cartella 04-modules
-
+- Cartella 01-ec2-base
+- Cartella 02-securitygroup-base
+- Cartella 03-s3-ec2-iamrole   
+- Cartella 04-modules
+- Cartella 05-db-password-ephemeral
+- Cartella 06-docker-nginx
 ## Requisiti
 
 - Terraform installato
@@ -22,6 +23,7 @@ Cartella 04-modules
     cd 03-s3-ec2-iamrole 
     cd 04-modules
     cd 05-db-password-ephemeral
+    cd 06-docker-nginx
     terraform init
     terraform plan
     terraform apply
