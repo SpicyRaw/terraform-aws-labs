@@ -10,6 +10,7 @@ Laboratori pratici di IaC con Terraform su AWS,realizzati durante la preparazion
 - Cartella 04-modules
 - Cartella 05-db-password-ephemeral
 - Cartella 06-docker-nginx
+- Cartella 07-audit-baseline
 ## Requisiti
 
 - Terraform installato
