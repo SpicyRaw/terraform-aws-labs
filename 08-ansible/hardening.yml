@@ -1,0 +1,42 @@
+---
+- name: Hardening base
+  hosts: nodes
+  become: true
+  tasks:
+    - name: Utente devops
+      ansible.builtin.user:
+        name: devops
+        shell: /bin/bash
+    - name: Chiave SSH per devops
+      ansible.posix.authorized_key:
+        user: devops
+        key: "{{ lookup('file', '~/.ssh/ansible-lab.pub') }}"
+    - name: Hardening SSH
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        mode: "0600"
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          MaxAuthTries 3
+      notify: Riavvia sshd
+    - name: Installa firewalld
+      ansible.builtin.dnf:
+        name: firewalld
+        state: present
+    - name: Avvia firewalld
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+    - name: Permetti solo SSH
+      ansible.posix.firewalld:
+        service: ssh
+        permanent: true
+        immediate: true
+        state: enabled
+  handlers:
+    - name: Riavvia sshd
+      ansible.builtin.service:
+        name: sshd
+        state: restarted

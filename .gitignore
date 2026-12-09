@@ -1,7 +1,27 @@
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
-*.tfvars
 crash.log
+*.tfplan
+tfplan
+
+# Variabili con dati personali (IP, ecc.)
+*.tfvars
+!*.tfvars.example
+
+# Ansible
+inventory.ini
+*.retry
+
+# Chiavi e segreti
+ansible-lab
+ansible-lab.pub
 *.pem
 *.key
+.env
+.ssh/
+
+# Sistema
+.DS_Store
+Thumbs.db
