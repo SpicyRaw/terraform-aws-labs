@@ -26,6 +26,8 @@ Laboratori pratici di IaC con Terraform su AWS,realizzati durante la preparazion
     cd 04-modules
     cd 05-db-password-ephemeral
     cd 06-docker-nginx
+    cd 07-audit-baseline
+    cd 08-ansible
     terraform init
     terraform plan
     terraform apply
