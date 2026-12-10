@@ -21,6 +21,18 @@ ansible-lab.pub
 *.key
 .env
 .ssh/
+.aws/
+credentials
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor
+.vscode/
 
 # Sistema
 .DS_Store
