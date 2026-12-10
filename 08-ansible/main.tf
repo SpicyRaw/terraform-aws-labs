@@ -5,6 +5,10 @@ terraform {
 }
 variable "region" { default = "eu-central-1" } # usa la stessa dei tuoi lab
 variable "my_ip" {}
+variable "public_key_path" {
+  description = "Percorso della chiave pubblica SSH"
+  type        = string
+}
 provider "aws" { region = var.region }
 
 data "aws_ssm_parameter" "al2023" {
@@ -12,7 +16,7 @@ data "aws_ssm_parameter" "al2023" {
 }
 resource "aws_key_pair" "lab" {
   key_name   = "ansible-lab"
-  public_key = file("~/.ssh/ansible-lab.pub")
+  public_key = file(var.public_key_path)
 }
 resource "aws_security_group" "ssh" {
   name = "ansible-lab-ssh"
